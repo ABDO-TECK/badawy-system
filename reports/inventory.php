@@ -27,7 +27,8 @@ $whereClause = implode(' AND ', $where);
 
 // Get products
 $stmt = $db->query("
-    SELECT * FROM products 
+    SELECT id, name, length, width, thickness, quantity, low_stock_threshold, cost_price
+    FROM products 
     WHERE {$whereClause}
     ORDER BY 
         CASE WHEN quantity = 0 THEN 0 
@@ -159,8 +160,7 @@ include __DIR__ . '/../includes/header.php';
                 <thead>
                     <tr>
                         <th><?php echo trans('product'); ?></th>
-                        <th><?php echo trans('type'); ?></th>
-                        <th><?php echo trans('current_stock'); ?></th>
+                            <th><?php echo trans('current_stock'); ?></th>
                         <th><?php echo trans('threshold'); ?></th>
                         <th><?php echo trans('status'); ?></th>
                         <th><?php echo trans('stock_value'); ?></th>
@@ -191,12 +191,6 @@ include __DIR__ . '/../includes/header.php';
                         <tr class="row-<?php echo $statusClass; ?>">
                             <td>
                                 <strong><?php echo escape($product['name']); ?></strong>
-                            </td>
-                            <td>
-                                <span
-                                    class="badge badge-<?php echo $product['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                    <?php echo ucfirst($product['product_type']); ?>
-                                </span>
                             </td>
                             <td class="text-<?php echo $statusClass; ?>">
                                 <strong><?php echo number_format($product['quantity']); ?></strong>

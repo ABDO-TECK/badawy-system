@@ -13,7 +13,7 @@ $db = getDB();
 $pageTitle = trans('stock_adjustment');
 
 // Get all active products
-$stmt = $db->query("SELECT id, name, product_type, quantity FROM products WHERE is_active = 1 ORDER BY name");
+$stmt = $db->query("SELECT id, name, quantity FROM products WHERE is_active = 1 ORDER BY name");
 $products = $stmt->fetchAll();
 
 $errors = [];

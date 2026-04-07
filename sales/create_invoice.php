@@ -14,7 +14,7 @@ $pageTitle = trans('new_invoice');
 
 // Get all active products with stock
 $stmt = $db->query("
-    SELECT id, name, product_type, quantity, sale_price, cost_price 
+    SELECT id, name, quantity, sale_price, cost_price 
     FROM products 
     WHERE is_active = 1 AND quantity > 0 
     ORDER BY name
@@ -519,7 +519,7 @@ include __DIR__ . '/../includes/header.php';
                             data-stock="${p.quantity}" 
                             data-price="${p.sale_price}"
                             ${productId == p.id ? 'selected' : ''}>
-                        ${escapeHtml(p.name)} (${p.product_type})
+                        ${escapeHtml(p.name)}
                     </option>
                 `).join('')}
             </select>

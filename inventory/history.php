@@ -59,7 +59,7 @@ $pagination = getPagination($totalItems, $page, $perPage);
 
 // Get movements
 $sql = "
-    SELECT m.*, p.name as product_name, p.product_type, u.full_name as created_by_name
+    SELECT m.*, p.name as product_name, u.full_name as created_by_name
     FROM inventory_movements m
     JOIN products p ON m.product_id = p.id
     JOIN users u ON m.created_by = u.id
@@ -169,10 +169,6 @@ include __DIR__ . '/../includes/header.php';
                                 <a href="<?php echo url('/products/edit.php?id=' . $movement['product_id']); ?>">
                                     <?php echo escape($movement['product_name']); ?>
                                 </a>
-                                <span
-                                    class="badge badge-sm badge-<?php echo $movement['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                    <?php echo ucfirst($movement['product_type']); ?>
-                                </span>
                             </td>
                             <td>
                                 <span

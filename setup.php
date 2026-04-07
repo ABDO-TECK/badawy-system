@@ -246,6 +246,26 @@ try {
         echo "  - 'categories' table already exists.\n";
     }
 
+    // MIGRATION: Drop product_type column (replaced by categories)
+    if (columnExists($pdo, 'products', 'product_type')) {
+        echo "  - Removing 'product_type' column from 'products' table...\n";
+        // Drop index first if it exists
+        try { $pdo->exec("ALTER TABLE products DROP INDEX idx_product_type"); } catch (PDOException $e) {}
+        $pdo->exec("ALTER TABLE products DROP COLUMN product_type");
+        echo "    ✓ Applied.\n";
+    } else {
+        echo "  - 'product_type' column already removed.\n";
+    }
+
+    // MIGRATION: Drop metal_type column (replaced by categories)
+    if (columnExists($pdo, 'products', 'metal_type')) {
+        echo "  - Removing 'metal_type' column from 'products' table...\n";
+        $pdo->exec("ALTER TABLE products DROP COLUMN metal_type");
+        echo "    ✓ Applied.\n";
+    } else {
+        echo "  - 'metal_type' column already removed.\n";
+    }
+
     // MIGRATION: Add category_id column to products
     if (!columnExists($pdo, 'products', 'category_id')) {
         echo "  - Adding 'category_id' column to 'products' table...\n";

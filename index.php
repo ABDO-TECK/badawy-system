@@ -46,17 +46,13 @@ try {
 
     // Low stock products list
     $stmt = $db->query("
-        SELECT id, name, product_type, quantity, low_stock_threshold 
+        SELECT id, name, quantity, low_stock_threshold 
         FROM products 
         WHERE is_active = 1 AND quantity <= low_stock_threshold 
         ORDER BY quantity ASC 
         LIMIT 5
     ");
     $lowStockProducts = $stmt->fetchAll();
-
-    // Get gypsum and metal counts
-    $stmt = $db->query("SELECT product_type, COUNT(*) as count, SUM(quantity) as total_qty FROM products WHERE is_active = 1 GROUP BY product_type");
-    $productStats = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
     error_log("Dashboard Error: " . $e->getMessage());
@@ -182,7 +178,6 @@ include __DIR__ . '/includes/header.php';
                         <thead>
                             <tr>
                                 <th><?php echo trans('product'); ?></th>
-                                <th><?php echo trans('type'); ?></th>
                                 <th><?php echo trans('stock'); ?></th>
                                 <th><?php echo trans('threshold'); ?></th>
                             </tr>
@@ -194,12 +189,6 @@ include __DIR__ . '/includes/header.php';
                                         <a href="<?php echo url('/products/edit.php?id=' . $product['id']); ?>">
                                             <?php echo escape($product['name']); ?>
                                         </a>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="badge badge-<?php echo $product['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                            <?php echo trans($product['product_type']); ?>
-                                        </span>
                                     </td>
                                     <td class="<?php echo $product['quantity'] == 0 ? 'text-danger' : 'text-warning'; ?>">
                                         <strong><?php echo number_format($product['quantity']); ?></strong>

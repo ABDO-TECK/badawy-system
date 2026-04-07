@@ -39,17 +39,15 @@ elseif ($reportType === 'products') {
         SELECT 
             ii.product_id,
             ii.product_name,
-            p.product_type,
             SUM(ii.quantity) as total_quantity,
             SUM(ii.quantity * ii.cost_price) as total_cost,
             SUM(ii.subtotal) as total_revenue,
             SUM(ii.profit) as total_profit,
             AVG((ii.unit_price - ii.cost_price) / ii.cost_price * 100) as avg_margin
         FROM invoice_items ii
-        JOIN products p ON ii.product_id = p.id
         JOIN invoices i ON ii.invoice_id = i.id
         WHERE DATE(i.created_at) BETWEEN :date_from AND :date_to
-        GROUP BY ii.product_id, ii.product_name, p.product_type
+        GROUP BY ii.product_id, ii.product_name
         ORDER BY total_profit DESC
     ");
     $stmt->execute(['date_from' => $dateFrom, 'date_to' => $dateTo]);
@@ -272,7 +270,6 @@ include __DIR__ . '/../includes/header.php';
                     <thead>
                         <tr>
                             <th><?php echo trans('product'); ?></th>
-                            <th><?php echo trans('type'); ?></th>
                             <th><?php echo trans('qty_sold'); ?></th>
                             <th><?php echo trans('total_cost'); ?></th>
                             <th><?php echo trans('revenue'); ?></th>
@@ -284,11 +281,6 @@ include __DIR__ . '/../includes/header.php';
                         <?php foreach ($reportData as $row): ?>
                             <tr>
                                 <td><strong><?php echo escape($row['product_name']); ?></strong></td>
-                                <td>
-                                    <span class="badge badge-<?php echo $row['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                        <?php echo trans($row['product_type']); ?>
-                                    </span>
-                                </td>
                                 <td><?php echo number_format($row['total_quantity']); ?></td>
                                 <td><?php echo formatCurrency($row['total_cost']); ?></td>
                                 <td><strong><?php echo formatCurrency($row['total_revenue']); ?></strong></td>

@@ -42,16 +42,15 @@ if (isPost()) {
     } else {
         // Get form data
         $formData = array_merge($product, [
-            'category_id' => (int) post('category_id') ?: null,
-            'name' => post('name'),
-            'description' => post('description'),
-            'length' => post('length'),
-            'width' => post('width'),
-            'thickness' => post('thickness'),
-            'metal_type' => post('metal_type'),
-            'cost_price' => (float) post('cost_price'),
-            'sale_price' => (float) post('sale_price'),
-            'low_stock_threshold' => (int) post('low_stock_threshold')
+            'category_id'        => (int) post('category_id') ?: null,
+            'name'               => post('name'),
+            'description'        => post('description'),
+            'length'             => post('length'),
+            'width'              => post('width'),
+            'thickness'          => post('thickness'),
+            'cost_price'         => (float) post('cost_price'),
+            'sale_price'         => (float) post('sale_price'),
+            'low_stock_threshold'=> (int) post('low_stock_threshold'),
         ]);
 
         // Validation
@@ -96,7 +95,6 @@ if (isPost()) {
                         length = :length,
                         width = :width,
                         thickness = :thickness,
-                        metal_type = :metal_type,
                         cost_price = :cost_price,
                         sale_price = :sale_price,
                         low_stock_threshold = :low_stock_threshold
@@ -104,18 +102,17 @@ if (isPost()) {
                 ");
 
                 $stmt->execute([
-                    'id' => $productId,
-                    'category_id' => $formData['category_id'],
-                    'name' => $formData['name'],
-                    'description' => $formData['description'],
-                    'image_path' => $imagePath,
-                    'length' => $formData['length'] ?: null,
-                    'width' => $formData['width'] ?: null,
-                    'thickness' => $formData['thickness'] ?: null,
-                    'metal_type' => $formData['metal_type'] ?: null,
-                    'cost_price' => $formData['cost_price'],
-                    'sale_price' => $formData['sale_price'],
-                    'low_stock_threshold' => $formData['low_stock_threshold']
+                    'id'                 => $productId,
+                    'category_id'        => $formData['category_id'],
+                    'name'               => $formData['name'],
+                    'description'        => $formData['description'],
+                    'image_path'         => $imagePath,
+                    'length'             => $formData['length']    ?: null,
+                    'width'              => $formData['width']     ?: null,
+                    'thickness'          => $formData['thickness'] ?: null,
+                    'cost_price'         => $formData['cost_price'],
+                    'sale_price'         => $formData['sale_price'],
+                    'low_stock_threshold'=> $formData['low_stock_threshold'],
                 ]);
 
                 setFlashMessage('success', trans('product_updated_success'));
@@ -150,9 +147,6 @@ include __DIR__ . '/../includes/header.php';
 <div class="card">
     <div class="card-header">
         <h3><?php echo trans('edit_product'); ?>: <?php echo escape($product['name']); ?></h3>
-        <span class="badge badge-<?php echo $product['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-            <?php echo trans($product['product_type']); ?>
-        </span>
     </div>
     <div class="card-body">
         <form method="POST" enctype="multipart/form-data" class="product-form">
@@ -201,59 +195,25 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <?php endif; ?>
 
-            <!-- Dimensions -->
-            <?php if ($product['product_type'] === 'gypsum'): ?>
-                <h4>📐 <?php echo trans('dimensions'); ?></h4>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="length"><?php echo trans('length_cm'); ?> *</label>
-                        <input type="number" id="length" name="length" step="0.01" min="0"
-                            value="<?php echo escape($formData['length']); ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="width"><?php echo trans('width_cm'); ?> *</label>
-                        <input type="number" id="width" name="width" step="0.01" min="0"
-                            value="<?php echo escape($formData['width']); ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="thickness"><?php echo trans('thickness_mm'); ?> *</label>
-                        <input type="number" id="thickness" name="thickness" step="0.01" min="0"
-                            value="<?php echo escape($formData['thickness']); ?>">
-                    </div>
+            <!-- Dimensions (optional) -->
+            <h4>📐 <?php echo trans('dimensions'); ?> (<?php echo trans('optional'); ?>)</h4>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="length"><?php echo trans('length_cm'); ?></label>
+                    <input type="number" id="length" name="length" step="0.01" min="0"
+                        value="<?php echo escape($formData['length']); ?>">
                 </div>
-            <?php else: ?>
-                <h4>⚙️ <?php echo trans('metal'); ?></h4>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="metal_type"><?php echo trans('metal_type'); ?> *</label>
-                        <select id="metal_type" name="metal_type">
-                            <option value=""><?php echo trans('select_type'); ?></option>
-                            <option value="U" <?php echo $formData['metal_type'] === 'U' ? 'selected' : ''; ?>>
-                                <?php echo trans('u_section'); ?>
-                            </option>
-                            <option value="C" <?php echo $formData['metal_type'] === 'C' ? 'selected' : ''; ?>>
-                                <?php echo trans('c_section'); ?>
-                            </option>
-                            <option value="Main" <?php echo $formData['metal_type'] === 'Main' ? 'selected' : ''; ?>>
-                                <?php echo trans('main_runner'); ?>
-                            </option>
-                            <option value="Cross" <?php echo $formData['metal_type'] === 'Cross' ? 'selected' : ''; ?>>
-                                <?php echo trans('cross_tee'); ?>
-                            </option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="length"><?php echo trans('length_cm'); ?> *</label>
-                        <input type="number" id="length" name="length" step="0.01" min="0"
-                            value="<?php echo escape($formData['length']); ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="thickness"><?php echo trans('thickness_mm'); ?></label>
-                        <input type="number" id="thickness" name="thickness" step="0.01" min="0"
-                            value="<?php echo escape($formData['thickness']); ?>">
-                    </div>
+                <div class="form-group">
+                    <label for="width"><?php echo trans('width_cm'); ?></label>
+                    <input type="number" id="width" name="width" step="0.01" min="0"
+                        value="<?php echo escape($formData['width']); ?>">
                 </div>
-            <?php endif; ?>
+                <div class="form-group">
+                    <label for="thickness"><?php echo trans('thickness_mm'); ?></label>
+                    <input type="number" id="thickness" name="thickness" step="0.01" min="0"
+                        value="<?php echo escape($formData['thickness']); ?>">
+                </div>
+            </div>
 
             <!-- Stock & Pricing -->
             <h4>💰 <?php echo trans('stock'); ?></h4>

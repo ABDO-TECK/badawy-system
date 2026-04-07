@@ -37,9 +37,8 @@ $pageTitle = trans('invoice') . ' ' . $invoice['invoice_number'];
 
 // Get invoice items
 $stmt = $db->prepare("
-    SELECT ii.*, p.product_type
+    SELECT ii.*
     FROM invoice_items ii
-    JOIN products p ON ii.product_id = p.id
     WHERE ii.invoice_id = :invoice_id
 ");
 $stmt->execute(['invoice_id' => $invoiceId]);
@@ -119,26 +118,19 @@ include __DIR__ . '/../includes/header.php';
     <div class="invoice-items-section">
         <table class="table invoice-table">
             <thead>
-                <tr>
-                    <th><?php echo trans('id_col'); ?></th>
-                    <th><?php echo trans('product'); ?></th>
-                    <th><?php echo trans('type'); ?></th>
-                    <th><?php echo trans('quantity'); ?></th>
-                    <th><?php echo trans('unit_price'); ?></th>
-                    <th><?php echo trans('subtotal'); ?></th>
-                </tr>
+                        <tr>
+                            <th><?php echo trans('id_col'); ?></th>
+                            <th><?php echo trans('product'); ?></th>
+                            <th><?php echo trans('quantity'); ?></th>
+                            <th><?php echo trans('unit_price'); ?></th>
+                            <th><?php echo trans('subtotal'); ?></th>
+                        </tr>
             </thead>
             <tbody>
                 <?php foreach ($items as $index => $item): ?>
                     <tr>
                         <td><?php echo $index + 1; ?></td>
                         <td><?php echo escape($item['product_name']); ?></td>
-                        <td>
-                            <span
-                                class="badge badge-sm badge-<?php echo $item['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                <?php echo trans($item['product_type']); ?>
-                            </span>
-                        </td>
                         <td><?php echo number_format($item['quantity']); ?></td>
                         <td><?php echo formatCurrency($item['unit_price']); ?></td>
                         <td><?php echo formatCurrency($item['subtotal']); ?></td>

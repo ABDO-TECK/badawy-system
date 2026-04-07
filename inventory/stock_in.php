@@ -17,7 +17,7 @@ $pageTitle = trans('stock_in');
 $selectedProductId = (int) get('product_id', 0);
 
 // Get all active products
-$stmt = $db->query("SELECT id, name, product_type, quantity FROM products WHERE is_active = 1 ORDER BY name");
+$stmt = $db->query("SELECT id, name, quantity FROM products WHERE is_active = 1 ORDER BY name");
 $products = $stmt->fetchAll();
 
 $errors = [];
@@ -131,8 +131,7 @@ include __DIR__ . '/../includes/header.php';
                             <option value="<?php echo $product['id']; ?>" data-stock="<?php echo $product['quantity']; ?>"
                                 <?php echo $product['id'] == $selectedProductId ? 'selected' : ''; ?>>
                                 <?php echo escape($product['name']); ?>
-                                (<?php echo ucfirst($product['product_type']); ?>)
-                                - Current: <?php echo number_format($product['quantity']); ?>
+                                - <?php echo trans('stock'); ?>: <?php echo number_format($product['quantity']); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -181,7 +180,6 @@ include __DIR__ . '/../includes/header.php';
             <thead>
                 <tr>
                     <th><?php echo trans('product'); ?></th>
-                    <th><?php echo trans('type'); ?></th>
                     <th><?php echo trans('current_stock'); ?></th>
                     <th><?php echo trans('action'); ?></th>
                 </tr>
@@ -190,12 +188,6 @@ include __DIR__ . '/../includes/header.php';
                 <?php foreach ($products as $product): ?>
                     <tr class="<?php echo $product['quantity'] == 0 ? 'row-danger' : ''; ?>">
                         <td><?php echo escape($product['name']); ?></td>
-                        <td>
-                            <span
-                                class="badge badge-<?php echo $product['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                <?php echo ucfirst($product['product_type']); ?>
-                            </span>
-                        </td>
                         <td>
                             <strong><?php echo number_format($product['quantity']); ?></strong>
                         </td>

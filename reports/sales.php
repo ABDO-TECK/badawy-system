@@ -58,16 +58,14 @@ elseif ($reportType === 'product') {
         SELECT 
             ii.product_id,
             ii.product_name,
-            p.product_type,
             SUM(ii.quantity) as total_quantity,
             SUM(ii.subtotal) as total_revenue,
             SUM(ii.profit) as total_profit,
             COUNT(DISTINCT ii.invoice_id) as invoice_count
         FROM invoice_items ii
-        JOIN products p ON ii.product_id = p.id
         JOIN invoices i ON ii.invoice_id = i.id
         WHERE DATE(i.created_at) BETWEEN :date_from AND :date_to
-        GROUP BY ii.product_id, ii.product_name, p.product_type
+        GROUP BY ii.product_id, ii.product_name
         ORDER BY total_revenue DESC
     ");
     $stmt->execute(['date_from' => $dateFrom, 'date_to' => $dateTo]);
@@ -269,7 +267,6 @@ include __DIR__ . '/../includes/header.php';
                     <thead>
                         <tr>
                             <th><?php echo trans('product'); ?></th>
-                            <th><?php echo trans('type'); ?></th>
                             <th><?php echo trans('qty_sold'); ?></th>
                             <th><?php echo trans('revenue'); ?></th>
                             <th><?php echo trans('total_profit'); ?></th>
@@ -280,11 +277,6 @@ include __DIR__ . '/../includes/header.php';
                         <?php foreach ($reportData as $row): ?>
                             <tr>
                                 <td><strong><?php echo escape($row['product_name']); ?></strong></td>
-                                <td>
-                                    <span class="badge badge-<?php echo $row['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                                        <?php echo trans($row['product_type']); ?>
-                                    </span>
-                                </td>
                                 <td><?php echo number_format($row['total_quantity']); ?></td>
                                 <td><strong><?php echo formatCurrency($row['total_revenue']); ?></strong></td>
                                 <td class="text-success"><?php echo formatCurrency($row['total_profit']); ?></td>

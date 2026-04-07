@@ -33,9 +33,8 @@ if (!$invoice) {
 
 // Get invoice items
 $stmt = $db->prepare("
-    SELECT ii.*, p.product_type
+    SELECT ii.*
     FROM invoice_items ii
-    JOIN products p ON ii.product_id = p.id
     WHERE ii.invoice_id = :invoice_id
 ");
 $stmt->execute(['invoice_id' => $invoiceId]);

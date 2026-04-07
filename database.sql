@@ -47,32 +47,27 @@ CREATE TABLE IF NOT EXISTS categories (
 -- =====================================================
 CREATE TABLE IF NOT EXISTS products (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    product_type ENUM('gypsum', 'metal') NOT NULL,
     category_id INT DEFAULT NULL,
     name VARCHAR(150) NOT NULL,
     description TEXT,
     image_path VARCHAR(255),
-    
-    -- Dimensions (for gypsum boards)
+
+    -- Dimensions (optional)
     length DECIMAL(10,2) DEFAULT NULL COMMENT 'Length in cm',
     width DECIMAL(10,2) DEFAULT NULL COMMENT 'Width in cm',
     thickness DECIMAL(10,2) DEFAULT NULL COMMENT 'Thickness in mm',
-    
-    -- Metal section specific fields
-    metal_type ENUM('U', 'C', 'Main', 'Cross') DEFAULT NULL,
-    
+
     -- Stock & Pricing
     quantity INT NOT NULL DEFAULT 0,
     cost_price DECIMAL(10,2) NOT NULL COMMENT 'Cost price per unit',
     sale_price DECIMAL(10,2) NOT NULL COMMENT 'Sale price per unit',
     low_stock_threshold INT NOT NULL DEFAULT 10,
-    
+
     -- Metadata
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    
-    INDEX idx_product_type (product_type),
+
     INDEX idx_name (name),
     INDEX idx_quantity (quantity),
     INDEX idx_category (category_id),

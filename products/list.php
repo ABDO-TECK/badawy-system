@@ -109,11 +109,7 @@ $showCategories = (bool) get('show_categories', 0);
 $where  = ["p.is_active = 1"];
 $params = [];
 
-if ($filter === 'gypsum') {
-    $where[] = "p.product_type = 'gypsum'";
-} elseif ($filter === 'metal') {
-    $where[] = "p.product_type = 'metal'";
-} elseif ($filter === 'low_stock') {
+if ($filter === 'low_stock') {
     $where[] = "p.quantity <= p.low_stock_threshold";
 }
 
@@ -311,22 +307,13 @@ include __DIR__ . '/../includes/header.php';
     <div class="card-body">
         <form method="GET" class="filter-form">
             <div class="filter-group">
-                <label><?php echo trans('type'); ?>:</label>
                 <div class="btn-group">
                     <a href="?filter=all&category_id=<?php echo $categoryFilter; ?>&search=<?php echo urlencode($search); ?>"
-                        class="btn btn-sm <?php echo $filter === 'all'       ? 'btn-primary'   : 'btn-secondary'; ?>">
+                        class="btn btn-sm <?php echo $filter === 'all'       ? 'btn-primary' : 'btn-secondary'; ?>">
                         <?php echo trans('view_all'); ?>
                     </a>
-                    <a href="?filter=gypsum&category_id=<?php echo $categoryFilter; ?>&search=<?php echo urlencode($search); ?>"
-                        class="btn btn-sm <?php echo $filter === 'gypsum'    ? 'btn-primary'   : 'btn-secondary'; ?>">
-                        <?php echo trans('gypsum'); ?>
-                    </a>
-                    <a href="?filter=metal&category_id=<?php echo $categoryFilter; ?>&search=<?php echo urlencode($search); ?>"
-                        class="btn btn-sm <?php echo $filter === 'metal'     ? 'btn-primary'   : 'btn-secondary'; ?>">
-                        <?php echo trans('metal'); ?>
-                    </a>
                     <a href="?filter=low_stock&category_id=<?php echo $categoryFilter; ?>&search=<?php echo urlencode($search); ?>"
-                        class="btn btn-sm <?php echo $filter === 'low_stock' ? 'btn-warning'   : 'btn-secondary'; ?>">
+                        class="btn btn-sm <?php echo $filter === 'low_stock' ? 'btn-warning' : 'btn-secondary'; ?>">
                         ⚠️ <?php echo trans('low_stock'); ?>
                     </a>
                 </div>
@@ -381,25 +368,23 @@ include __DIR__ . '/../includes/header.php';
                         <img src="<?php echo url('/' . $product['image_path']); ?>"
                              alt="<?php echo escape($product['name']); ?>">
                     <?php else: ?>
-                        <div class="no-image">
-                            <?php echo $product['product_type'] === 'gypsum' ? '🏗️' : '⚙️'; ?>
-                        </div>
+                        <div class="no-image">📦</div>
                     <?php endif; ?>
-                    <span class="product-type-badge badge-<?php echo $product['product_type'] === 'gypsum' ? 'primary' : 'info'; ?>">
-                        <?php echo trans($product['product_type']); ?>
-                    </span>
                 </div>
 
                 <div class="product-info">
                     <h3 class="product-name"><?php echo escape($product['name']); ?></h3>
 
                     <div class="product-specs">
-                        <?php if ($product['product_type'] === 'gypsum'): ?>
-                            <span><?php echo $product['length']; ?> × <?php echo $product['width']; ?> <?php echo trans('dim_cm'); ?></span>
-                            <span><?php echo trans('thickness_mm'); ?>: <?php echo $product['thickness']; ?></span>
-                        <?php else: ?>
-                            <span><?php echo trans('type'); ?>: <?php echo escape($product['metal_type']); ?></span>
-                            <span><?php echo trans('length_cm'); ?>: <?php echo $product['length']; ?></span>
+                        <?php if ($product['length'] || $product['width'] || $product['thickness']): ?>
+                            <?php if ($product['length'] && $product['width']): ?>
+                                <span><?php echo $product['length']; ?> × <?php echo $product['width']; ?> <?php echo trans('dim_cm'); ?></span>
+                            <?php elseif ($product['length']): ?>
+                                <span><?php echo trans('length_cm'); ?>: <?php echo $product['length']; ?></span>
+                            <?php endif; ?>
+                            <?php if ($product['thickness']): ?>
+                                <span><?php echo trans('thickness_mm'); ?>: <?php echo $product['thickness']; ?></span>
+                            <?php endif; ?>
                         <?php endif; ?>
                         <?php if (!empty($product['category_name'])): ?>
                             <span class="badge badge-sm badge-secondary">🏷️ <?php echo escape($product['category_name']); ?></span>
