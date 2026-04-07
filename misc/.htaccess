@@ -1,0 +1,3 @@
+# Deny direct browser access to migration scripts
+Order deny,allow
+Deny from all

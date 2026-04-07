@@ -1,0 +1,431 @@
+/**
+ * Customer Statement / Account Ledger Styles
+ * Professional accounting ledger design for print and screen
+ */
+
+/* ============================================
+   Statement Container
+   ============================================ */
+.statement-container {
+  background: #fff;
+  padding: 20px;
+  max-width: 100%;
+}
+
+/* ============================================
+   Statement Header (Company & Customer Info)
+   ============================================ */
+.statement-header {
+  border: 2px solid #34495e;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #fdfefe;
+}
+
+.statement-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #bdc3c7;
+}
+
+.company-info {
+  text-align: center;
+  flex: 1;
+}
+
+.company-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.statement-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #34495e;
+  margin-top: 10px;
+}
+
+.customer-info-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.customer-details {
+  flex: 1;
+}
+
+.customer-details h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #3498db;
+}
+
+.customer-details p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #34495e;
+}
+
+.customer-details strong {
+  display: inline-block;
+  min-width: 80px;
+}
+
+.statement-meta {
+  text-align: right;
+  min-width: 200px;
+}
+
+[dir="rtl"] .statement-meta {
+  text-align: left;
+}
+
+.statement-meta p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.balance-box {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 220px;
+}
+
+.balance-box .balance-label {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.balance-box .balance-amount {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.balance-box .balance-type {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.balance-box.balance-debit {
+  background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+}
+
+.balance-box.balance-credit {
+  background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+}
+
+/* ============================================
+   Statement Table
+   ============================================ */
+.statement-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.statement-table thead th {
+  background: #34495e;
+  color: #fff;
+  padding: 12px 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+  border: 1px solid #2c3e50;
+}
+
+[dir="rtl"] .statement-table thead th {
+  text-align: center;
+}
+
+.statement-table tbody td {
+  padding: 10px;
+  border: 1px solid #d5d8dc;
+  vertical-align: middle;
+}
+
+/* Alternate Row Colors */
+.statement-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.statement-table tbody tr:nth-child(even) {
+  background: #f7f9fb;
+}
+
+/* Row Type Highlighting */
+.statement-table tbody tr.row-invoice {
+  background: #ecf0f1;
+}
+
+.statement-table tbody tr.row-payment {
+  background: #d5f5e3;
+}
+
+.statement-table tbody tr.row-adjustment {
+  background: #fadbd8;
+}
+
+/* Date Row Separator */
+.statement-table tbody tr.date-row td {
+  background: #eaecee;
+  font-weight: 700;
+  color: #2c3e50;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/* Amount Columns */
+.amount-debit {
+  color: #c0392b;
+  font-weight: 700;
+  text-align: center;
+}
+
+.amount-credit {
+  color: #27ae60;
+  font-weight: 700;
+  text-align: center;
+}
+
+.amount-balance {
+  color: #2980b9;
+  font-weight: 700;
+  text-align: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ============================================
+   Summary Footer
+   ============================================ */
+.statement-summary {
+  border: 2px solid #34495e;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  background: #fdfefe;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.summary-item {
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.summary-item.summary-debit {
+  background: #fadbd8;
+  border: 1px solid #e6b0aa;
+}
+
+.summary-item.summary-credit {
+  background: #d5f5e3;
+  border: 1px solid #a9dfbf;
+}
+
+.summary-item.summary-balance {
+  background: #d4e6f1;
+  border: 1px solid #85c1e9;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-bottom: 5px;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.summary-debit .summary-value {
+  color: #c0392b;
+}
+
+.summary-credit .summary-value {
+  color: #27ae60;
+}
+
+.summary-balance .summary-value {
+  color: #2980b9;
+}
+
+/* ============================================
+   Print Footer
+   ============================================ */
+.statement-footer {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #bdc3c7;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #7f8c8d;
+}
+
+/* ============================================
+   Print Optimizations
+   ============================================ */
+@media print {
+  /* Force ALL colors to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .statement-container {
+    padding: 0;
+  }
+
+  .statement-header,
+  .statement-summary {
+    border: 1px solid #000;
+    box-shadow: none;
+  }
+
+  /* Force table header background to print */
+  .statement-table thead th {
+    background: #34495e !important;
+    background-color: #34495e !important;
+    color: #fff !important;
+  }
+
+  /* Force row backgrounds */
+  .statement-table tbody tr:nth-child(even) {
+    background: #f7f9fb !important;
+    background-color: #f7f9fb !important;
+  }
+
+  .statement-table tbody tr.row-invoice {
+    background: #ecf0f1 !important;
+    background-color: #ecf0f1 !important;
+  }
+
+  .statement-table tbody tr.row-payment {
+    background: #d5f5e3 !important;
+    background-color: #d5f5e3 !important;
+  }
+
+  .statement-table tbody tr.row-adjustment {
+    background: #fadbd8 !important;
+    background-color: #fadbd8 !important;
+  }
+
+  .statement-table tbody tr.date-row td {
+    background: #eaecee !important;
+    background-color: #eaecee !important;
+  }
+
+  .statement-table {
+    page-break-inside: auto;
+  }
+
+  .statement-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .statement-table thead {
+    display: table-header-group;
+  }
+
+  .statement-table tbody tr.date-row {
+    page-break-after: avoid;
+  }
+
+  /* Balance box print colors - keep colored */
+  .balance-box {
+    background: #34495e !important;
+    background-color: #34495e !important;
+    color: #fff !important;
+  }
+
+  .balance-box.balance-debit {
+    background: #c0392b !important;
+    background-color: #c0392b !important;
+    color: #fff !important;
+  }
+
+  .balance-box.balance-credit {
+    background: #27ae60 !important;
+    background-color: #27ae60 !important;
+    color: #fff !important;
+  }
+
+  /* Summary boxes */
+  .summary-item.summary-debit {
+    background: #fadbd8 !important;
+    background-color: #fadbd8 !important;
+  }
+
+  .summary-item.summary-credit {
+    background: #d5f5e3 !important;
+    background-color: #d5f5e3 !important;
+  }
+
+  .summary-item.summary-balance {
+    background: #d4e6f1 !important;
+    background-color: #d4e6f1 !important;
+  }
+
+  .summary-item {
+    border: 1px solid #000;
+  }
+
+  /* Amount colors */
+  .amount-debit,
+  .summary-debit .summary-value {
+    color: #c0392b !important;
+  }
+
+  .amount-credit,
+  .summary-credit .summary-value {
+    color: #27ae60 !important;
+  }
+
+  .amount-balance,
+  .summary-balance .summary-value {
+    color: #2980b9 !important;
+  }
+}
+
+/* ============================================
+   RTL Support
+   ============================================ */
+[dir="rtl"] .customer-info-box {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .customer-details strong {
+  min-width: 70px;
+}
+
+[dir="rtl"] .statement-footer {
+  flex-direction: row-reverse;
+}
